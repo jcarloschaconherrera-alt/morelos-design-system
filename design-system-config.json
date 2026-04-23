@@ -1,0 +1,104 @@
+{
+  "metadata": {
+    "name": "Gobierno del Estado de Morelos",
+    "displayName": "Morelos Design System",
+    "description": "Design System oficial del Gobierno del Estado de Morelos",
+    "version": "1.0.0",
+    "type": "design-system",
+    "status": "active",
+    "lastUpdated": "2026-04-22",
+    "access": "public"
+  },
+  "supernova": {
+    "enabled": true,
+    "url": "https://morelosdesign.supernova-docs.io/latest/foundations/design-tokens-y3wBmCja",
+    "type": "public-shared",
+    "note": "Fuente única de verdad - contiene todos los tokens y especificaciones"
+  },
+  "github": {
+    "enabled": true,
+    "repository": "https://github.com/jcarloschaconherrera-alt/morelos-design-system",
+    "branch": "main",
+    "raw": "https://raw.githubusercontent.com/jcarloschaconherrera-alt/morelos-design-system/main",
+    "readme": "https://github.com/jcarloschaconherrera-alt/morelos-design-system/blob/main/README.md"
+  },
+  "cloudDesign": {
+    "enabled": true,
+    "configUrl": "https://raw.githubusercontent.com/jcarloschaconherrera-alt/morelos-design-system/main/design-system-config.json",
+    "syncInterval": "daily",
+    "autoSync": true,
+    "note": "Cloud Design puede sincronizarse automáticamente usando esta URL"
+  },
+  "tokens": {
+    "colors": {
+      "description": "Paleta de colores oficial",
+      "source": "supernova",
+      "sourceUrl": "https://morelosdesign.supernova-docs.io/latest/foundations/design-tokens-y3wBmCja",
+      "categories": ["primary", "secondary", "neutral", "feedback"]
+    },
+    "typography": {
+      "description": "Sistema tipográfico oficial",
+      "source": "supernova",
+      "sourceUrl": "https://morelosdesign.supernova-docs.io/latest/foundations/design-tokens-y3wBmCja",
+      "includes": ["fonts", "sizes", "weights", "line-heights", "letter-spacing"]
+    },
+    "spacing": {
+      "description": "Sistema de espaciado consistente",
+      "source": "supernova",
+      "sourceUrl": "https://morelosdesign.supernova-docs.io/latest/foundations/design-tokens-y3wBmCja",
+      "baseUnit": "4px",
+      "scales": ["xs", "sm", "md", "lg", "xl"]
+    },
+    "components": {
+      "description": "Componentes reutilizables",
+      "source": "supernova",
+      "sourceUrl": "https://morelosdesign.supernova-docs.io/latest/foundations/design-tokens-y3wBmCja",
+      "includes": ["buttons", "inputs", "cards", "navigation", "forms"]
+    }
+  },
+  "organization": {
+    "name": "Gobierno del Estado de Morelos",
+    "type": "government",
+    "country": "Mexico",
+    "state": "Morelos",
+    "official": true
+  },
+  "integrations": {
+    "cloudDesign": {
+      "supported": true,
+      "method": "json-config",
+      "configFile": "design-system-config.json",
+      "instructions": "Importa esta URL en Cloud Design para acceder a los tokens automáticamente"
+    },
+    "figma": {
+      "supported": true,
+      "note": "Consulta Supernova para exportar a Figma"
+    },
+    "web": {
+      "supported": true,
+      "note": "Los tokens pueden exportarse como CSS/SCSS desde Supernova"
+    }
+  },
+  "documentation": {
+    "official": "https://morelosdesign.supernova-docs.io/latest/foundations/design-tokens-y3wBmCja",
+    "github": "https://github.com/jcarloschaconherrera-alt/morelos-design-system",
+    "readme": "https://github.com/jcarloschaconherrera-alt/morelos-design-system/blob/main/README.md",
+    "contributing": "https://github.com/jcarloschaconherrera-alt/morelos-design-system/blob/main/CONTRIBUTING.md"
+  },
+  "support": {
+    "issues": "https://github.com/jcarloschaconherrera-alt/morelos-design-system/issues",
+    "discussionsEnabled": true
+  },
+  "version_history": [
+    {
+      "version": "1.0.0",
+      "date": "2026-04-22",
+      "changes": "Initial setup with Supernova reference"
+    }
+  ],
+  "notes": {
+    "important": "Esta es la configuración oficial para Cloud Design. La fuente de verdad es Supernova.",
+    "usage": "Cloud Design debe importar la URL: https://raw.githubusercontent.com/jcarloschaconherrera-alt/morelos-design-system/main/design-system-config.json",
+    "updates": "Este archivo se actualiza automáticamente cuando hay cambios en Supernova"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "note": "Este archivo es solo una referencia de estructura. Los valores reales están en Supernova.",
+  "source": "https://morelosdesign.supernova-docs.io/latest/foundations/design-tokens-y3wBmCja",
+  "structure": {
+    "colors": {
+      "primary": "Ver en Supernova",
+      "secondary": "Ver en Supernova",
+      "neutral": "Ver en Supernova",
+      "feedback": {
+        "success": "Ver en Supernova",
+        "error": "Ver en Supernova",
+        "warning": "Ver en Supernova",
+        "info": "Ver en Supernova"
+      }
+    },
+    "typography": {
+      "fontFamily": {
+        "primary": "Ver en Supernova",
+        "secondary": "Ver en Supernova"
+      },
+      "fontSize": {
+        "h1": "Ver en Supernova",
+        "h2": "Ver en Supernova",
+        "h3": "Ver en Supernova",
+        "body": "Ver en Supernova",
+        "small": "Ver en Supernova"
+      },
+      "fontWeight": {
+        "regular": "400",
+        "semibold": "600",
+        "bold": "700"
+      }
+    },
+    "spacing": {
+      "xs": "4px",
+      "sm": "8px",
+      "md": "16px",
+      "lg": "24px",
+      "xl": "32px"
+    },
+    "borderRadius": {
+      "sm": "Ver en Supernova",
+      "md": "Ver en Supernova",
+      "lg": "Ver en Supernova",
+      "full": "9999px"
+    }
+  }
+}
