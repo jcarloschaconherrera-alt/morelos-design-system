@@ -137,9 +137,11 @@ No existe un sistema de iconos en el repositorio GitHub ni en la documentación 
 |---|---|
 | `README.md` | Este archivo — contexto y guías |
 | `skills/humanizalo/` | Skill de redacción (humanizalo + adaptación Morelos) |
-| `colors_and_type.css` | Variables CSS (tokens core + semánticos + tipo) |
+| `tokens.json` | Tokens core + semánticos + tipo, espaciado, radios y sombras |
+| `colors_and_type.css` | Google Fonts y mayúsculas de las etiquetas |
 | `assets/logo-morelos.svg` | Logo oficial del Gobierno de Morelos |
-| `preview/` | Tarjetas HTML del Design System (colores, tipo, espaciado, componentes) |
+| `components/` | Tarjetas HTML de los componentes |
+| `preview/` | Tarjetas HTML del Design System (colores, tipo, espaciado) |
 | `ui_kits/portal/` | Kit de UI para el portal web ciudadano |
 
 ---

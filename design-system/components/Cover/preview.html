@@ -1,0 +1,41 @@
+<!-- @dsCard height=300 -->
+<div class="cover">
+<style>
+  .cover { position: relative; width: 960px; height: 300px; background: var(--sem-bg-base); overflow: hidden; }
+  .cover svg { position: absolute; left: 0; top: 0; }
+  .cover .mora { fill: var(--core-mora-30); }
+  .cover .verde { fill: var(--core-verde-tierra-50); }
+  .cover .deep { fill: var(--sem-content-high); }
+  .cover .arena { fill: var(--core-arena-50); }
+  .cover .piedra { fill: var(--core-piedra-90); }
+  .cover .dot { fill: var(--core-verde-tierra-80); }
+  .cover .blk { rx: var(--border-radius-lg); }
+  .cover .pill { rx: 24px; }
+  .cover .text { position: absolute; left: 48px; top: 168px; max-width: 864px; }
+  .cover .name { font-family: var(--font-family-display); font-size: 64px; font-weight: 700; line-height: .95; letter-spacing: var(--letter-spacing-tight); color: var(--sem-content-high); white-space: nowrap; }
+  .cover .tag { margin-top: 16px; font-family: var(--font-family-body); font-size: 14px; color: var(--sem-content-low); max-width: 440px; }
+</style>
+<svg width="960" height="160" viewBox="0 0 960 160" aria-hidden="true">
+  <!--
+    blocks: core-mora-30 312×112, core-verde-tierra-50 192×112, sem-content-high 168×112, core-arena-50 96×112, core-piedra-90 48×112 pill
+    arrangement: top band of unequal strips (name too wide for the 440px zone), inset gap-l from the top, gaps gap-s
+    pattern: discs (12px, pitch gap-l) on the Verde Tierra block — the README asks for "suavidad", generous 16–24px radii and pills
+    scales: gap-s 12, gap-l 24, border-radius-lg 24, pill rx = half of 48
+  -->
+  <rect class="mora blk" x="48" y="24" width="312" height="112"/>
+  <rect class="verde blk" x="372" y="24" width="192" height="112"/>
+  <rect class="deep blk" x="576" y="24" width="168" height="112"/>
+  <rect class="arena blk" x="756" y="24" width="96" height="112"/>
+  <rect class="piedra pill" x="864" y="24" width="48" height="112"/>
+  <g class="dot">
+    <circle cx="396" cy="44" r="6"/><circle cx="420" cy="44" r="6"/><circle cx="444" cy="44" r="6"/><circle cx="468" cy="44" r="6"/><circle cx="492" cy="44" r="6"/><circle cx="516" cy="44" r="6"/><circle cx="540" cy="44" r="6"/>
+    <circle cx="396" cy="68" r="6"/><circle cx="420" cy="68" r="6"/><circle cx="444" cy="68" r="6"/><circle cx="468" cy="68" r="6"/><circle cx="492" cy="68" r="6"/><circle cx="516" cy="68" r="6"/><circle cx="540" cy="68" r="6"/>
+    <circle cx="396" cy="92" r="6"/><circle cx="420" cy="92" r="6"/><circle cx="444" cy="92" r="6"/><circle cx="468" cy="92" r="6"/><circle cx="492" cy="92" r="6"/><circle cx="516" cy="92" r="6"/><circle cx="540" cy="92" r="6"/>
+    <circle cx="396" cy="116" r="6"/><circle cx="420" cy="116" r="6"/><circle cx="444" cy="116" r="6"/><circle cx="468" cy="116" r="6"/><circle cx="492" cy="116" r="6"/><circle cx="516" cy="116" r="6"/><circle cx="540" cy="116" r="6"/>
+  </g>
+</svg>
+<div class="text">
+  <div class="name">Morelos Design System</div>
+  <div class="tag">Design system oficial del Gobierno del Estado de Morelos, México.</div>
+</div>
+</div>
