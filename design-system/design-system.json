@@ -30,7 +30,6 @@
       "project/skills/humanizalo/references/vocabulary.md"
     ]
   },
-  "editing": "off",
   "groups": [
     "Other",
     "notes"
@@ -39,13 +38,11 @@
   "libraries": [],
   "namespace": "MorelosDesignSystem_1c98ed",
   "sections": {},
-  "source": {
-    "app": "claude-design",
-    "exportedAt": "2026-10-19T21:23:03.388Z",
-    "map": "project/migration-map.json",
-    "projectId": "1c98edd9-2868-49b8-a324-c3d801bf2d7a",
-    "url": "https://claude.ai/design/p/1c98edd9-2868-49b8-a324-c3d801bf2d7a",
-    "v": 1
+  "lastChange": {
+    "by": "Claude",
+    "at": "2026-12-03T20:02:00Z",
+    "via": "Claude Code",
+    "note": "Formato Design System: tokens.json, tokens.css, componentes con preview y guía, portada"
   },
   "title": "Morelos Design System"
 }

@@ -1,0 +1,39 @@
+<!-- @dsCard group="Formularios" height=280 subtitle="Campos de texto, select, radio y checkbox; estados default, error y desactivado" -->
+<div class="mds-preview" style="background:var(--sem-bg-surface-md);display:flex;gap:16px;flex-wrap:wrap">
+  <div class="mds-sec">Campos de texto</div>
+  <div class="field">
+    <label>Nombre completo</label>
+    <input type="text" placeholder="Ej. Juan Pérez García" style="width:200px">
+    <span class="helper">Tal como aparece en tu INE</span>
+  </div>
+  <div class="field">
+    <label>Correo electrónico</label>
+    <input type="email" value="juan@morelos.gob.mx" style="width:200px">
+  </div>
+  <div class="field">
+    <label>CURP <span style="color:var(--sem-error)">*</span></label>
+    <input type="text" class="error" value="PEPJ850101" style="width:200px">
+    <span class="error-msg">CURP inválida. Revisa los datos.</span>
+  </div>
+  <div class="field">
+    <label>Campo desactivado</label>
+    <input type="text" disabled value="No editable" style="width:180px">
+  </div>
+  <div class="mds-sec">Selección y opciones</div>
+  <div class="field">
+    <label>Municipio</label>
+    <select style="width:180px"><option>Cuernavaca</option><option>Jiutepec</option><option>Temixco</option></select>
+  </div>
+  <div class="field" style="gap:8px">
+    <label>Tipo de trámite</label>
+    <label class="check-row"><input type="radio" name="tramite" checked> Nuevo registro</label>
+    <label class="check-row"><input type="radio" name="tramite"> Renovación</label>
+    <label class="check-row"><input type="radio" name="tramite"> Cancelación</label>
+  </div>
+  <div class="field" style="gap:8px">
+    <label>Documentos adjuntos</label>
+    <label class="check-row"><input type="checkbox" checked> Identificación oficial</label>
+    <label class="check-row"><input type="checkbox" checked> Comprobante de domicilio</label>
+    <label class="check-row"><input type="checkbox"> Acta de nacimiento</label>
+  </div>
+</div>

@@ -16,8 +16,10 @@ Esta es la **fuente única de verdad** para todos los tokens, componentes y espe
 
 La carpeta [`design-system/`](design-system/) contiene la versión completa del design system:
 
-- [`colors_and_type.css`](design-system/colors_and_type.css): variables CSS de color, tipografía, espaciado y radios
-- [`preview/`](design-system/preview/): tarjetas HTML de colores, tipo, espaciado y componentes
+- [`tokens.json`](design-system/tokens.json) y [`tokens.css`](design-system/tokens.css): tokens de color (tema claro y oscuro), tipografía, espaciado, radios y sombras
+- [`components/`](design-system/components/): componentes (Button, Badge, Tag, NewsCard, FormField, Navigation, Logo) con preview y guía de uso; estilos en `components/bundle.css`
+- [`colors_and_type.css`](design-system/colors_and_type.css): carga de Google Fonts y mayúsculas de etiquetas
+- [`preview/`](design-system/preview/): tarjetas HTML de colores, tipo y espaciado
 - [`ui_kits/portal/`](design-system/ui_kits/portal/): kit de UI del portal ciudadano
 - [`assets/logo-morelos.svg`](design-system/assets/logo-morelos.svg): logotipo institucional
 - [`skills/humanizalo/`](design-system/skills/humanizalo/): reglas de redacción (humanizalo, MIT, con adaptación Morelos)
