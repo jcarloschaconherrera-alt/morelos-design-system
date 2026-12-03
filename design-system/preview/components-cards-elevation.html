@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Components" name="Cards & Elevation" subtitle="News card vertical/horizontal; surface-low variant; 5-level elevation" viewport="700x360" -->
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Source Sans 3', sans-serif; background: #ebeade; padding: 20px 24px; display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-start; }
+  /* News Card — Vertical */
+  .card-news {
+    background: #ffffff; border-radius: 16px; overflow: hidden;
+    width: 200px; cursor: pointer; transition: box-shadow .15s;
+    box-shadow: 0 1px 4px rgba(46,59,43,.08);
+  }
+  .card-news:hover { box-shadow: 0 4px 16px rgba(46,59,43,.14); }
+  .card-news:hover .card-img-wrap { filter: brightness(.96); }
+  .card-img-wrap { width: 100%; height: 110px; background: #c3caa8; overflow: hidden; position: relative; }
+  .card-img-wrap .placeholder { width: 100%; height: 100%; background: linear-gradient(135deg, #dfe6c3 0%, #a7af8e 100%); display: flex; align-items: center; justify-content: center; }
+  .card-body { padding: 12px; }
+  .card-tag { font-size: 10px; font-weight: 600; color: #773357; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 5px; }
+  .card-title { font-family: 'Nunito', sans-serif; font-size: 14px; font-weight: 700; color: #2e3b2b; line-height: 1.35; margin-bottom: 6px; }
+  .card-meta { font-size: 11px; color: #78786d; }
+
+  /* News Card — Horizontal */
+  .card-news-h {
+    background: #ffffff; border-radius: 16px; overflow: hidden;
+    display: flex; width: 340px; cursor: pointer;
+    box-shadow: 0 1px 4px rgba(46,59,43,.08);
+    transition: box-shadow .15s;
+  }
+  .card-news-h:hover { box-shadow: 0 4px 16px rgba(46,59,43,.14); }
+  .card-news-h .img-h { width: 100px; flex-shrink: 0; background: linear-gradient(135deg, #ffd8e7 0%, #e791ba 100%); }
+  .card-news-h .body-h { padding: 12px; flex: 1; }
+
+  /* Surface low variant */
+  .card-surface { background: #f5f4f2; border: 1px solid #e4e3d6; }
+
+  /* Elevation demo */
+  .elev-row { display: flex; gap: 14px; align-items: flex-end; width: 100%; }
+  .elev-box { background: #fff; border-radius: 12px; width: 72px; height: 50px; display: flex; align-items: center; justify-content: center; font-size: 10px; color: #78786d; font-weight: 600; }
+  .e0 { box-shadow: none; border: 1px solid #e4e3d6; }
+  .e1 { box-shadow: 0 1px 3px rgba(46,59,43,.1); }
+  .e2 { box-shadow: 0 2px 8px rgba(46,59,43,.12); }
+  .e3 { box-shadow: 0 4px 16px rgba(46,59,43,.14); }
+  .e4 { box-shadow: 0 8px 28px rgba(46,59,43,.18); }
+  .sec { font-size: 10px; font-weight: 600; color: #78786d; text-transform: uppercase; letter-spacing: .06em; width: 100%; margin-top: 4px; }
+</style>
+</head>
+<body>
+
+  <span class="sec">Card de Noticias — Vertical</span>
+
+  <div class="card-news">
+    <div class="card-img-wrap"><div class="placeholder"></div></div>
+    <div class="card-body">
+      <div class="card-tag">Noticias</div>
+      <div class="card-title">Gobernador encabeza reunión de seguridad pública</div>
+      <div class="card-meta">22 abr 2026 · 3 min lectura</div>
+    </div>
+  </div>
+
+  <div class="card-news card-surface">
+    <div class="card-img-wrap"><div class="placeholder" style="background:linear-gradient(135deg,#ffeedd 0%,#e4c196 100%)"></div></div>
+    <div class="card-body">
+      <div class="card-tag">Salud</div>
+      <div class="card-title">Campaña de vacunación en municipios de Morelos</div>
+      <div class="card-meta">20 abr 2026 · 2 min lectura</div>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <span class="sec" style="width:auto">Card — Horizontal</span>
+    <div class="card-news-h">
+      <div class="img-h"></div>
+      <div class="body-h">
+        <div class="card-tag">Educación</div>
+        <div class="card-title" style="font-size:13px">Nuevas becas para estudiantes de preparatoria</div>
+        <div class="card-meta">18 abr 2026</div>
+      </div>
+    </div>
+    <div class="card-news-h">
+      <div class="img-h" style="background:linear-gradient(135deg,#d8e7d0 0%,#71785b 100%)"></div>
+      <div class="body-h">
+        <div class="card-tag">Medio ambiente</div>
+        <div class="card-title" style="font-size:13px">Reforestación del Ajusco cumple meta anual</div>
+        <div class="card-meta">15 abr 2026</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="width:100%">
+    <span class="sec">Elevación</span>
+    <div class="elev-row" style="margin-top:10px">
+      <div><div class="elev-box e0">0</div><div style="font-size:9px;color:#78786d;text-align:center;margin-top:4px">none</div></div>
+      <div><div class="elev-box e1">1</div><div style="font-size:9px;color:#78786d;text-align:center;margin-top:4px">xs</div></div>
+      <div><div class="elev-box e2">2</div><div style="font-size:9px;color:#78786d;text-align:center;margin-top:4px">sm</div></div>
+      <div><div class="elev-box e3">3</div><div style="font-size:9px;color:#78786d;text-align:center;margin-top:4px">md</div></div>
+      <div><div class="elev-box e4">4</div><div style="font-size:9px;color:#78786d;text-align:center;margin-top:4px">lg</div></div>
+    </div>
+  </div>
+
+</body>
+</html>

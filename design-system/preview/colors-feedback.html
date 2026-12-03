@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Colors" name="Feedback Colors" subtitle="Error, Warning, Éxito, Información — escalas completas" viewport="700x140" -->
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Source Sans 3', sans-serif; background: #f5f4f2; padding: 20px; }
+  .groups { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; }
+  .group { display: flex; flex-direction: column; gap: 3px; }
+  .group-label { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: #78786d; margin-bottom: 4px; }
+  .swatch { height: 28px; border-radius: 5px; display: flex; align-items: center; padding: 0 8px; font-size: 9px; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="groups">
+  <div class="group">
+    <div class="group-label">Error</div>
+    <div class="swatch" style="background:#da3237; color:#fff">error</div>
+    <div class="swatch" style="background:#87090c; color:#fff">on-error-low</div>
+    <div class="swatch" style="background:#ffeaea; color:#87090c">error-low</div>
+    <div class="swatch" style="background:#ffadaf; color:#87090c">200</div>
+    <div class="swatch" style="background:#ff6e70; color:#fff">300</div>
+  </div>
+  <div class="group">
+    <div class="group-label">Warning</div>
+    <div class="swatch" style="background:#936901; color:#fff">warning</div>
+    <div class="swatch" style="background:#be8800; color:#fff">300</div>
+    <div class="swatch" style="background:#e7b400; color:#000">200</div>
+    <div class="swatch" style="background:#fad550; color:#000">100</div>
+    <div class="swatch" style="background:#ffefb6; color:#936901">warning-low</div>
+  </div>
+  <div class="group">
+    <div class="group-label">Éxito</div>
+    <div class="swatch" style="background:#1c7d29; color:#fff">success</div>
+    <div class="swatch" style="background:#039409; color:#fff">400</div>
+    <div class="swatch" style="background:#36a800; color:#fff">300</div>
+    <div class="swatch" style="background:#75d975; color:#000">200</div>
+    <div class="swatch" style="background:#d2fad2; color:#1c7d29">success-low</div>
+  </div>
+  <div class="group">
+    <div class="group-label">Información</div>
+    <div class="swatch" style="background:#193264; color:#fff">1000</div>
+    <div class="swatch" style="background:#3266cb; color:#fff">info</div>
+    <div class="swatch" style="background:#3f80ff; color:#fff">500</div>
+    <div class="swatch" style="background:#79a6ff; color:#000">200</div>
+    <div class="swatch" style="background:#ecf2ff; color:#3266cb">info-fill</div>
+  </div>
+</div>
+</body>
+</html>

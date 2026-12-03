@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Colors" name="Semantic Colors — Light" subtitle="Accent, Content, Surface, Border, Feedback — tema claro" viewport="700x300" -->
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Source Sans 3', sans-serif; background: #f5f4f2; padding: 20px; }
+  .section { margin-bottom: 14px; }
+  .section-title { font-size: 10px; font-weight: 600; color: #78786d; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 6px; }
+  .row { display: flex; gap: 6px; flex-wrap: wrap; }
+  .chip { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+  .chip-swatch { width: 44px; height: 28px; border-radius: 6px; border: 1px solid rgba(0,0,0,.07); }
+  .chip-label { font-size: 8px; color: #5d5e5f; text-align: center; width: 52px; line-height: 1.2; }
+</style>
+</head>
+<body>
+
+<div class="section">
+  <div class="section-title">Accent</div>
+  <div class="row">
+    <div class="chip"><div class="chip-swatch" style="background:#773357"></div><div class="chip-label">primary</div></div>
+    <div class="chip"><div class="chip-swatch" style="background:#ffd8e7"></div><div class="chip-label">primary-low</div></div>
+    <div class="chip"><div class="chip-swatch" style="background:#71785b"></div><div class="chip-label">secondary</div></div>
+    <div class="chip"><div class="chip-swatch" style="background:#dfe6c3"></div><div class="chip-label">secondary-low</div></div>
+    <div class="chip"><div class="chip-swatch" style="background:#3d4a39"></div><div class="chip-label">inverse</div></div>
+    <div class="chip"><div class="chip-swatch" style="background:#3d4a39"></div><div class="chip-label">neutral</div></div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">Content</div>
+  <div class="row">
+    <div class="chip"><div class="chip-swatch" style="background:#8f724d"></div><div class="chip-label">emphasis</div></div>
+    <div class="chip"><div class="chip-swatch" style="background:#2e3b2b"></div><div class="chip-label">high</div></div>
+    <div class="chip"><div class="chip-swatch" style="background:#5d5e5f"></div><div class="chip-label">low</div></div>
+    <div class="chip"><div class="chip-swatch" style="background:#ffffff; border:1px solid #e4e3d6"></div><div class="chip-label">inverse</div></div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">Surface / Background</div>
+  <div class="row">
+    <div class="chip"><div class="chip-swatch" style="background:#ffffff; border:1px solid #e4e3d6"></div><div class="chip-label">base</div></div>
+    <div class="chip"><div class="chip-swatch" style="background:#f5f4f2"></div><div class="chip-label">surface-low</div></div>
+    <div class="chip"><div class="chip-swatch" style="background:#ebeade"></div><div class="chip-label">surface-md</div></div>
+    <div class="chip"><div class="chip-swatch" style="background:#e4e3d6"></div><div class="chip-label">surface-high</div></div>
+    <div class="chip"><div class="chip-swatch" style="background:#ffeedd"></div><div class="chip-label">surface-emphasis</div></div>
+    <div class="chip"><div class="chip-swatch" style="background:#2e3b2b"></div><div class="chip-label">surface-inverse</div></div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">Border</div>
+  <div class="row">
+    <div class="chip"><div class="chip-swatch" style="background:#6d7b68"></div><div class="chip-label">highest</div></div>
+    <div class="chip"><div class="chip-swatch" style="background:#acaca0"></div><div class="chip-label">high</div></div>
+    <div class="chip"><div class="chip-swatch" style="background:#cbcabe"></div><div class="chip-label">md</div></div>
+    <div class="chip"><div class="chip-swatch" style="background:#e4e3d6"></div><div class="chip-label">low</div></div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">Feedback</div>
+  <div class="row">
+    <div class="chip"><div class="chip-swatch" style="background:#da3237"></div><div class="chip-label">error</div></div>
+    <div class="chip"><div class="chip-swatch" style="background:#ffeaea"></div><div class="chip-label">error-low</div></div>
+    <div class="chip"><div class="chip-swatch" style="background:#936901"></div><div class="chip-label">warning</div></div>
+    <div class="chip"><div class="chip-swatch" style="background:#ffefb6"></div><div class="chip-label">warning-low</div></div>
+    <div class="chip"><div class="chip-swatch" style="background:#1c7d29"></div><div class="chip-label">success</div></div>
+    <div class="chip"><div class="chip-swatch" style="background:#d2fad2"></div><div class="chip-label">success-low</div></div>
+    <div class="chip"><div class="chip-swatch" style="background:#3266cb"></div><div class="chip-label">info</div></div>
+    <div class="chip"><div class="chip-swatch" style="background:#ecf2ff"></div><div class="chip-label">info-fill</div></div>
+    <div class="chip"><div class="chip-swatch" style="background:#e7b400"></div><div class="chip-label">focus</div></div>
+    <div class="chip"><div class="chip-swatch" style="background:#f1f1f0; border:1px solid #e4e3d6"></div><div class="chip-label">disabled-fill</div></div>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Spacing" name="Spacing & Border Radius" subtitle="gap-2xs→gap-xl (4–48px) + border-radius-min→round" viewport="700x160" -->
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Source Sans 3', sans-serif; background: #f5f4f2; padding: 20px 24px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .section-title { font-size: 10px; font-weight: 600; color: #78786d; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 10px; }
+  .token-row { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .bar { height: 20px; background: #773357; border-radius: 3px; min-width: 4px; }
+  .token-name { font-size: 11px; color: #2e3b2b; font-weight: 600; width: 60px; }
+  .token-val { font-size: 11px; color: #5d5e5f; }
+</style>
+</head>
+<body>
+<div class="grid">
+  <div>
+    <div class="section-title">Espaciado (gap-*)</div>
+    <div class="token-row"><div class="bar" style="width:4px"></div><span class="token-name">gap-2xs</span><span class="token-val">4px</span></div>
+    <div class="token-row"><div class="bar" style="width:8px"></div><span class="token-name">gap-xs</span><span class="token-val">8px</span></div>
+    <div class="token-row"><div class="bar" style="width:12px"></div><span class="token-name">gap-s</span><span class="token-val">12px</span></div>
+    <div class="token-row"><div class="bar" style="width:16px"></div><span class="token-name">gap-m</span><span class="token-val">16px</span></div>
+    <div class="token-row"><div class="bar" style="width:24px"></div><span class="token-name">gap-l</span><span class="token-val">24px</span></div>
+    <div class="token-row"><div class="bar" style="width:48px"></div><span class="token-name">gap-xl</span><span class="token-val">48px</span></div>
+  </div>
+  <div>
+    <div class="section-title">Border Radius</div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;">
+      <div style="text-align:center">
+        <div style="width:36px;height:36px;background:#773357;border-radius:4px;margin:0 auto 4px"></div>
+        <div style="font-size:9px;color:#5d5e5f">min<br>4px</div>
+      </div>
+      <div style="text-align:center">
+        <div style="width:36px;height:36px;background:#773357;border-radius:8px;margin:0 auto 4px"></div>
+        <div style="font-size:9px;color:#5d5e5f">sm<br>8px</div>
+      </div>
+      <div style="text-align:center">
+        <div style="width:36px;height:36px;background:#773357;border-radius:16px;margin:0 auto 4px"></div>
+        <div style="font-size:9px;color:#5d5e5f">md<br>16px</div>
+      </div>
+      <div style="text-align:center">
+        <div style="width:36px;height:36px;background:#773357;border-radius:24px;margin:0 auto 4px"></div>
+        <div style="font-size:9px;color:#5d5e5f">lg<br>24px</div>
+      </div>
+      <div style="text-align:center">
+        <div style="width:36px;height:36px;background:#773357;border-radius:36px;margin:0 auto 4px"></div>
+        <div style="font-size:9px;color:#5d5e5f">xl<br>36px</div>
+      </div>
+      <div style="text-align:center">
+        <div style="width:36px;height:36px;background:#773357;border-radius:999px;margin:0 auto 4px"></div>
+        <div style="font-size:9px;color:#5d5e5f">round<br>999px</div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
