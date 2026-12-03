@@ -12,6 +12,20 @@ Esta es la **fuente única de verdad** para todos los tokens, componentes y espe
 
 ---
 
+## 🧩 Design system completo (tokens CSS, previews y UI kit)
+
+La carpeta [`design-system/`](design-system/) contiene la versión completa del design system:
+
+- [`colors_and_type.css`](design-system/colors_and_type.css): variables CSS de color, tipografía, espaciado y radios
+- [`preview/`](design-system/preview/): tarjetas HTML de colores, tipo, espaciado y componentes
+- [`ui_kits/portal/`](design-system/ui_kits/portal/): kit de UI del portal ciudadano
+- [`assets/logo-morelos.svg`](design-system/assets/logo-morelos.svg): logotipo institucional
+- [`skills/humanizalo/`](design-system/skills/humanizalo/): reglas de redacción (humanizalo, MIT, con adaptación Morelos)
+
+Vista interactiva: https://claude.ai/artifact/562LpCSYuoCVC8EPr6ZqUu
+
+---
+
 ## 📦 Para Cloud Design
 
 ### Configuración rápida

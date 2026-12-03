@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Components" name="Navigation" subtitle="Top nav (dark bosque) + secondary subnav strip" viewport="700x100" -->
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Source Sans 3', sans-serif; background: #f5f4f2; padding: 0; display: flex; flex-direction: column; }
+
+  /* Top nav */
+  nav {
+    background: #2e3b2b; padding: 0 24px; height: 56px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo { display: flex; align-items: center; gap: 10px; }
+  .nav-logo img { height: 28px; filter: brightness(0) invert(1); }
+  .nav-logo-text { font-family: 'Nunito', sans-serif; font-size: 15px; font-weight: 700; color: #fff; line-height: 1.2; }
+  .nav-logo-sub { font-size: 10px; font-weight: 400; color: rgba(255,255,255,.65); }
+  .nav-links { display: flex; gap: 4px; }
+  .nav-link { color: rgba(255,255,255,.8); font-size: 13px; font-weight: 600; padding: 6px 10px; border-radius: 6px; cursor: pointer; transition: background .15s; }
+  .nav-link:hover { background: rgba(255,255,255,.1); color: #fff; }
+  .nav-link.active { color: #fff; background: rgba(255,255,255,.15); }
+  .nav-cta { background: #773357; color: #fff; font-size: 13px; font-weight: 600; padding: 7px 16px; border-radius: 999px; cursor: pointer; border: none; }
+
+  /* Secondary nav strip */
+  .subnav { background: #ebeade; border-bottom: 1px solid #cbcabe; padding: 0 24px; height: 36px; display: flex; align-items: center; gap: 16px; }
+  .subnav-item { font-size: 12px; font-weight: 600; color: #5d5e5f; cursor: pointer; padding: 0 4px; height: 36px; display: flex; align-items: center; border-bottom: 2px solid transparent; }
+  .subnav-item.active { color: #773357; border-bottom-color: #773357; }
+  .subnav-item:hover { color: #773357; }
+</style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-logo">
+      <img src="../assets/logo-morelos.svg" alt="Morelos">
+      <div>
+        <div class="nav-logo-text">Gobierno de Morelos</div>
+        <div class="nav-logo-sub">Portal Ciudadano</div>
+      </div>
+    </div>
+    <div class="nav-links">
+      <div class="nav-link active">Inicio</div>
+      <div class="nav-link">Noticias</div>
+      <div class="nav-link">Trámites</div>
+      <div class="nav-link">Gobierno</div>
+      <div class="nav-link">Contacto</div>
+    </div>
+    <button class="nav-cta">Mi cuenta</button>
+  </nav>
+
+  <div class="subnav">
+    <div class="subnav-item active">Todo</div>
+    <div class="subnav-item">Salud</div>
+    <div class="subnav-item">Educación</div>
+    <div class="subnav-item">Seguridad</div>
+    <div class="subnav-item">Medio ambiente</div>
+    <div class="subnav-item">Economía</div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<!-- @dsCard group="UI Kit — Portal" name="Portal Ciudadano — UI Kit" subtitle="Portal web completo: Inicio, Noticias, Trámites, Gobierno, Contacto" viewport="1280x780" -->
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portal Ciudadano — Gobierno de Morelos</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body, #root { height: 100%; }
+  body { font-family: 'Source Sans 3', sans-serif; background: #f5f4f2; color: #2e3b2b; }
+  a { text-decoration: none; color: inherit; }
+  button { cursor: pointer; border: none; background: none; font-family: inherit; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel">
+const { useState } = React;
+
+/* ── TOKENS ─────────────────────────── */
+const T = {
+  mora:       '#773357',
+  moraLow:    '#ffd8e7',
+  verde:      '#71785b',
+  verdeLow:   '#dfe6c3',
+  bosque:     '#2e3b2b',
+  bosqueDark: '#121f10',
+  arena:      '#8f724d',
+  arenaLow:   '#ffeedd',
+  piedra97:   '#f5f4f2',
+  piedra95:   '#ebeade',
+  piedra90:   '#e4e3d6',
+  piedra80:   '#cbcabe',
+  global10:   '#1a1c1c',
+  global40:   '#5d5e5f',
+  global60:   '#909191',
+  bgBase:     '#ffffff',
+};
+
+/* ── SHARED COMPONENTS ───────────────── */
+
+function Logo({ dark }) {
+  return (
+    <div style={{ display:'flex', alignItems:'center', gap:10 }}>
+      <img
+        src="../../assets/logo-morelos.svg"
+        alt="Morelos"
+        style={{ height:32, filter: dark ? 'brightness(0) invert(1)' : 'none' }}
+        onError={e => e.target.style.display='none'}
+      />
+      <div>
+        <div style={{ fontFamily:'Nunito,sans-serif', fontWeight:800, fontSize:15, color: dark ? '#fff' : T.bosque, lineHeight:1.2 }}>
+          Gobierno de Morelos
+        </div>
+        <div style={{ fontSize:10, color: dark ? 'rgba(255,255,255,.65)' : T.global60 }}>
+          Portal Ciudadano
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function TopNav({ onNav, currentPage }) {
+  const links = ['Inicio','Noticias','Trámites','Gobierno','Contacto'];
+  return (
+    <nav style={{
+      background: T.bosque, height: 60,
+      display:'flex', alignItems:'center', justifyContent:'space-between',
+      padding:'0 32px', position:'sticky', top:0, zIndex:100,
+      boxShadow:'0 2px 8px rgba(18,31,16,.18)'
+    }}>
+      <Logo dark />
+      <div style={{ display:'flex', gap:4 }}>
+        {links.map(l => (
+          <button key={l} onClick={() => onNav(l)}
+            style={{
+              color: currentPage===l ? '#fff' : 'rgba(255,255,255,.75)',
+              fontFamily:'Source Sans 3,sans-serif', fontSize:14, fontWeight:600,
+              padding:'7px 12px', borderRadius:8, transition:'background .15s',
+              background: currentPage===l ? 'rgba(255,255,255,.15)' : 'transparent',
+            }}
+            onMouseOver={e => { if(currentPage!==l) e.currentTarget.style.background='rgba(255,255,255,.08)' }}
+            onMouseOut={e => { if(currentPage!==l) e.currentTarget.style.background='transparent' }}
+          >{l}</button>
+        ))}
+      </div>
+      <button style={{
+        background: T.mora, color:'#fff', fontWeight:700,
+        fontSize:13, padding:'8px 18px', borderRadius:999, fontFamily:'Source Sans 3,sans-serif'
+      }}>Mi cuenta</button>
+    </nav>
+  );
+}
+
+function CategoryStrip({ active, onChange }) {
+  const cats = ['Todo','Salud','Educación','Seguridad','Medio ambiente','Economía','Cultura'];
+  return (
+    <div style={{
+      background: T.piedra95, borderBottom:`1px solid ${T.piedra90}`,
+      display:'flex', gap:0, padding:'0 32px', overflowX:'auto'
+    }}>
+      {cats.map(c => (
+        <button key={c} onClick={() => onChange(c)}
+          style={{
+            fontFamily:'Source Sans 3,sans-serif', fontSize:13, fontWeight:600,
+            color: active===c ? T.mora : T.global40,
+            padding:'0 14px', height:40, borderBottom: active===c ? `2px solid ${T.mora}` : '2px solid transparent',
+            background:'transparent', whiteSpace:'nowrap', transition:'color .15s',
+          }}
+        >{c}</button>
+      ))}
+    </div>
+  );
+}
+
+function Badge({ children, color='mora' }) {
+  const map = {
+    mora:    { bg: T.moraLow,    text: T.mora },
+    verde:   { bg: T.verdeLow,   text: '#2d331b' },
+    info:    { bg: '#ecf2ff',    text: '#3266cb' },
+    success: { bg: '#d2fad2',    text: '#1c7d29' },
+    warning: { bg: '#ffefb6',    text: '#936901' },
+    arena:   { bg: T.arenaLow,   text: T.arena },
+  };
+  const s = map[color] || map.mora;
+  return (
+    <span style={{
+      display:'inline-block', background: s.bg, color: s.text,
+      fontSize:10, fontWeight:700, padding:'2px 8px', borderRadius:999,
+      textTransform:'uppercase', letterSpacing:'.05em'
+    }}>{children}</span>
+  );
+}
+
+function NewsCard({ title, category, date, color='verde', horizontal=false, bg='base' }) {
+  const [hov, setHov] = useState(false);
+  const gradients = {
+    verde:   'linear-gradient(135deg,#dfe6c3,#71785b)',
+    mora:    'linear-gradient(135deg,#ffd8e7,#ab5e84)',
+    arena:   'linear-gradient(135deg,#ffeedd,#8f724d)',
+    bosque:  'linear-gradient(135deg,#d8e7d0,#3d4a39)',
+    tierra:  'linear-gradient(135deg,#e5dbd7,#7c4a36)',
+  };
+  const cardBg = bg === 'surface-low' ? T.piedra97 : T.bgBase;
+  const cardBorder = bg === 'surface-low' ? `1px solid ${T.piedra90}` : 'none';
+
+  if (horizontal) return (
+    <div
+      onMouseOver={() => setHov(true)} onMouseOut={() => setHov(false)}
+      style={{
+        background: cardBg, border: cardBorder,
+        borderRadius:16, overflow:'hidden', display:'flex', cursor:'pointer',
+        boxShadow: hov ? '0 4px 16px rgba(46,59,43,.14)' : '0 1px 4px rgba(46,59,43,.08)',
+        transition:'box-shadow .15s',
+      }}
+    >
+      <div style={{ width:100, flexShrink:0, background: gradients[color] || gradients.verde }} />
+      <div style={{ padding:14, flex:1 }}>
+        <div style={{ marginBottom:5 }}><Badge color={color}>{category}</Badge></div>
+        <div style={{ fontFamily:'Nunito,sans-serif', fontSize:14, fontWeight:700, color:T.bosque, lineHeight:1.35, marginBottom:6 }}>{title}</div>
+        <div style={{ fontSize:11, color:T.global60 }}>{date}</div>
+      </div>
+    </div>
+  );
+
+  return (
+    <div
+      onMouseOver={() => setHov(true)} onMouseOut={() => setHov(false)}
+      style={{
+        background: cardBg, border: cardBorder,
+        borderRadius:16, overflow:'hidden', cursor:'pointer',
+        boxShadow: hov ? '0 4px 16px rgba(46,59,43,.14)' : '0 1px 4px rgba(46,59,43,.08)',
+        transition:'box-shadow .15s',
+      }}
+    >
+      <div style={{ height:150, background: gradients[color] || gradients.verde }} />
+      <div style={{ padding:16 }}>
+        <div style={{ marginBottom:6 }}><Badge color={color}>{category}</Badge></div>
+        <div style={{ fontFamily:'Nunito,sans-serif', fontSize:16, fontWeight:700, color:T.bosque, lineHeight:1.35, marginBottom:8 }}>{title}</div>
+        <div style={{ fontSize:12, color:T.global60 }}>{date} · 3 min lectura</div>
+      </div>
+    </div>
+  );
+}
+
+function ServiceCard({ icon, title, desc }) {
+  const [hov, setHov] = useState(false);
+  return (
+    <div
+      onMouseOver={() => setHov(true)} onMouseOut={() => setHov(false)}
+      style={{
+        background: hov ? T.bgBase : T.piedra97,
+        border: `1px solid ${hov ? T.piedra80 : T.piedra90}`,
+        borderRadius:16, padding:'20px 18px', cursor:'pointer',
+        boxShadow: hov ? '0 4px 16px rgba(46,59,43,.1)' : 'none',
+        transition:'all .15s',
+      }}
+    >
+      <div style={{
+        width:44, height:44, background: T.moraLow, borderRadius:12,
+        display:'flex', alignItems:'center', justifyContent:'center',
+        fontSize:22, marginBottom:12,
+      }}>{icon}</div>
+      <div style={{ fontFamily:'Nunito,sans-serif', fontWeight:700, fontSize:15, color:T.bosque, marginBottom:5 }}>{title}</div>
+      <div style={{ fontSize:13, color:T.global40, lineHeight:1.5 }}>{desc}</div>
+    </div>
+  );
+}
+
+function HeroSection({ onNav }) {
+  return (
+    <div style={{
+      background: `linear-gradient(160deg, ${T.bosque} 0%, #3d4a39 60%, #434a30 100%)`,
+      padding:'64px 32px 72px', color:'#fff', position:'relative', overflow:'hidden',
+    }}>
+      {/* decorative shape */}
+      <div style={{
+        position:'absolute', right:-60, top:-60, width:360, height:360,
+        borderRadius:'50%', background:'rgba(119,51,87,.18)', pointerEvents:'none'
+      }}/>
+      <div style={{
+        position:'absolute', right:80, bottom:-80, width:240, height:240,
+        borderRadius:'50%', background:'rgba(113,120,91,.15)', pointerEvents:'none'
+      }}/>
+      <div style={{ maxWidth:640, position:'relative' }}>
+        <div style={{
+          display:'inline-block', background:'rgba(255,216,231,.15)',
+          color: T.moraLow, fontSize:12, fontWeight:700,
+          padding:'4px 12px', borderRadius:999, marginBottom:16,
+          textTransform:'uppercase', letterSpacing:'.06em', border:`1px solid rgba(255,216,231,.25)`,
+        }}>Portal Ciudadano 2026</div>
+        <h1 style={{ fontFamily:'Nunito,sans-serif', fontSize:44, fontWeight:800, lineHeight:1.15, marginBottom:16 }}>
+          Servicios del gobierno<br/>
+          <span style={{ color: T.moraLow }}>al alcance de todos</span>
+        </h1>
+        <p style={{ fontSize:17, color:'rgba(255,255,255,.78)', lineHeight:1.65, marginBottom:32, maxWidth:520 }}>
+          Consulta noticias, realiza trámites y accede a programas del Gobierno del Estado de Morelos desde un solo lugar.
+        </p>
+        <div style={{ display:'flex', gap:12 }}>
+          <button
+            onClick={() => onNav('Trámites')}
+            style={{
+              background: T.mora, color:'#fff', fontFamily:'Source Sans 3,sans-serif',
+              fontWeight:700, fontSize:15, padding:'12px 28px', borderRadius:999,
+            }}>
+            Iniciar trámite
+          </button>
+          <button
+            onClick={() => onNav('Noticias')}
+            style={{
+              background:'rgba(255,255,255,.12)', color:'#fff',
+              fontFamily:'Source Sans 3,sans-serif', fontWeight:700,
+              fontSize:15, padding:'12px 28px', borderRadius:999,
+              border:'1.5px solid rgba(255,255,255,.3)',
+            }}>
+            Ver noticias
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function AlertBanner() {
+  const [vis, setVis] = useState(true);
+  if (!vis) return null;
+  return (
+    <div style={{
+      background:'#ecf2ff', borderBottom:`1px solid #b2ccff`,
+      padding:'10px 32px', display:'flex', alignItems:'center', gap:10,
+    }}>
+      <span style={{ fontSize:13, color:'#3266cb', fontWeight:600, flex:1 }}>
+        ℹ️ Aviso: Los servicios de trámites en línea estarán en mantenimiento el 25 de abril de 2026 de 22:00 a 02:00 h.
+      </span>
+      <button onClick={() => setVis(false)} style={{ color:'#3266cb', fontSize:18, fontWeight:700 }}>×</button>
+    </div>
+  );
+}
+
+/* ── PAGES ───────────────────────────── */
+
+const newsData = [
+  { id:1, title:'Gobernador encabeza reunión de seguridad pública en Cuernavaca', category:'Seguridad', date:'22 abr 2026', color:'bosque' },
+  { id:2, title:'Nueva campaña de vacunación gratuita en todos los municipios', category:'Salud', date:'21 abr 2026', color:'verde' },
+  { id:3, title:'Becas para preparatoria: convocatoria abierta hasta el 30 de abril', category:'Educación', date:'20 abr 2026', color:'arena' },
+  { id:4, title:'Reforestación del Corredor Biológico alcanza meta anual', category:'Medio ambiente', date:'18 abr 2026', color:'verde' },
+  { id:5, title:'Feria de empleo en Jiutepec con más de 200 vacantes disponibles', category:'Economía', date:'17 abr 2026', color:'mora' },
+  { id:6, title:'Festival Cultural de Morelos: fechas y sedes confirmadas', category:'Cultura', date:'15 abr 2026', color:'tierra' },
+];
+
+function HomePage({ onNav }) {
+  const [cat, setCat] = useState('Todo');
+  const filtered = cat === 'Todo' ? newsData : newsData.filter(n => n.category === cat);
+  return (
+    <div>
+      <AlertBanner/>
+      <HeroSection onNav={onNav}/>
+      <div style={{ padding:'40px 32px', background: T.piedra97 }}>
+        <div style={{ marginBottom:28 }}>
+          <div style={{ fontSize:11, fontWeight:700, color:T.mora, textTransform:'uppercase', letterSpacing:'.06em', marginBottom:6 }}>Servicios destacados</div>
+          <h2 style={{ fontFamily:'Nunito,sans-serif', fontSize:26, fontWeight:800, color:T.bosque }}>¿Qué necesitas hoy?</h2>
+        </div>
+        <div style={{ display:'grid', gridTemplateColumns:'repeat(4,1fr)', gap:12, marginBottom:48 }}>
+          <ServiceCard icon="📋" title="Trámites en línea" desc="Realiza gestiones sin salir de casa"/>
+          <ServiceCard icon="💊" title="Servicios de salud" desc="Clínicas, vacunas y citas médicas"/>
+          <ServiceCard icon="🎓" title="Educación" desc="Becas, escuelas y programas"/>
+          <ServiceCard icon="🌿" title="Medio ambiente" desc="Programas de conservación"/>
+        </div>
+
+        <div style={{ marginBottom:20, display:'flex', alignItems:'baseline', justifyContent:'space-between' }}>
+          <div>
+            <div style={{ fontSize:11, fontWeight:700, color:T.mora, textTransform:'uppercase', letterSpacing:'.06em', marginBottom:6 }}>Últimas noticias</div>
+            <h2 style={{ fontFamily:'Nunito,sans-serif', fontSize:26, fontWeight:800, color:T.bosque }}>Información oficial</h2>
+          </div>
+          <button onClick={() => onNav('Noticias')} style={{ fontSize:13, fontWeight:700, color:T.mora, background:'transparent' }}>Ver todas →</button>
+        </div>
+        <CategoryStrip active={cat} onChange={setCat}/>
+        <div style={{ marginTop:20, display:'grid', gridTemplateColumns:'1fr 1fr 1fr', gap:16 }}>
+          {filtered.slice(0,3).map(n => <NewsCard key={n.id} {...n}/>)}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function NewsPage() {
+  const [cat, setCat] = useState('Todo');
+  const filtered = cat === 'Todo' ? newsData : newsData.filter(n => n.category === cat);
+  return (
+    <div style={{ padding:'32px 32px', background: T.piedra97, minHeight:'100vh' }}>
+      <div style={{ marginBottom:20 }}>
+        <div style={{ fontSize:11, fontWeight:700, color:T.mora, textTransform:'uppercase', letterSpacing:'.06em', marginBottom:6 }}>Sala de prensa</div>
+        <h1 style={{ fontFamily:'Nunito,sans-serif', fontSize:32, fontWeight:800, color:T.bosque, marginBottom:4 }}>Noticias</h1>
+        <p style={{ fontSize:15, color:T.global40 }}>Información oficial del Gobierno del Estado de Morelos</p>
+      </div>
+      <CategoryStrip active={cat} onChange={setCat}/>
+      {/* Featured + list */}
+      {filtered.length > 0 && (
+        <div style={{ marginTop:24, display:'grid', gridTemplateColumns:'1.6fr 1fr', gap:20, marginBottom:24 }}>
+          <NewsCard {...filtered[0]} />
+          <div style={{ display:'flex', flexDirection:'column', gap:12 }}>
+            {filtered.slice(1,4).map(n => <NewsCard key={n.id} {...n} horizontal bg="surface-low"/>)}
+          </div>
+        </div>
+      )}
+      <div style={{ display:'grid', gridTemplateColumns:'repeat(3,1fr)', gap:16 }}>
+        {filtered.slice(4).map(n => <NewsCard key={n.id} {...n} bg="surface-low"/>)}
+      </div>
+    </div>
+  );
+}
+
+function TramitesPage() {
+  const [step, setStep] = useState(1);
+  const tramites = [
+    { id:'lic', icon:'🚗', title:'Licencia de conducir', desc:'Renovación o trámite nuevo', cat:'Transporte' },
+    { id:'acta', icon:'📜', title:'Acta de nacimiento', desc:'Copia certificada en línea', cat:'Registro Civil' },
+    { id:'pred', icon:'🏠', title:'Predial', desc:'Pago y consulta de adeudos', cat:'Finanzas' },
+    { id:'beca', icon:'🎓', title:'Solicitud de beca', desc:'Programas educativos estatales', cat:'Educación' },
+    { id:'salud', icon:'💊', title:'Cita médica ISSSTE', desc:'Agenda tu consulta', cat:'Salud' },
+    { id:'negocio', icon:'🏪', title:'Apertura de negocio', desc:'Registro y permisos', cat:'Economía' },
+  ];
+  const [sel, setSel] = useState(null);
+
+  if (sel && step === 2) return (
+    <div style={{ padding:'40px 32px', background: T.piedra97, minHeight:'100vh' }}>
+      <button onClick={() => { setSel(null); setStep(1); }} style={{ fontSize:13, fontWeight:700, color:T.mora, marginBottom:24, display:'flex', alignItems:'center', gap:6 }}>← Volver a trámites</button>
+      <div style={{ maxWidth:520, background:'#fff', borderRadius:20, padding:32, boxShadow:'0 2px 12px rgba(46,59,43,.1)' }}>
+        <div style={{ fontSize:32, marginBottom:12 }}>{sel.icon}</div>
+        <h2 style={{ fontFamily:'Nunito,sans-serif', fontSize:24, fontWeight:800, color:T.bosque, marginBottom:4 }}>{sel.title}</h2>
+        <p style={{ fontSize:14, color:T.global40, marginBottom:24 }}>{sel.desc}</p>
+        <div style={{ display:'flex', flexDirection:'column', gap:14 }}>
+          <div>
+            <label style={{ display:'block', fontSize:13, fontWeight:600, color:T.bosque, marginBottom:4 }}>CURP</label>
+            <input style={{ width:'100%', padding:'10px 14px', borderRadius:10, border:`1.5px solid ${T.piedra80}`, fontSize:14, fontFamily:'Source Sans 3,sans-serif', outline:'none' }} placeholder="18 caracteres"/>
+          </div>
+          <div>
+            <label style={{ display:'block', fontSize:13, fontWeight:600, color:T.bosque, marginBottom:4 }}>Municipio de residencia</label>
+            <select style={{ width:'100%', padding:'10px 14px', borderRadius:10, border:`1.5px solid ${T.piedra80}`, fontSize:14, fontFamily:'Source Sans 3,sans-serif', outline:'none', background:'#fff', color:T.bosque }}>
+              <option>Cuernavaca</option><option>Jiutepec</option><option>Temixco</option><option>Yautepec</option>
+            </select>
+          </div>
+          <div>
+            <label style={{ display:'block', fontSize:13, fontWeight:600, color:T.bosque, marginBottom:4 }}>Correo electrónico</label>
+            <input type="email" style={{ width:'100%', padding:'10px 14px', borderRadius:10, border:`1.5px solid ${T.piedra80}`, fontSize:14, fontFamily:'Source Sans 3,sans-serif', outline:'none' }} placeholder="tu@correo.com"/>
+          </div>
+          <button
+            onClick={() => setStep(3)}
+            style={{ background:T.mora, color:'#fff', fontWeight:700, fontSize:15, padding:'12px', borderRadius:999, fontFamily:'Source Sans 3,sans-serif', marginTop:8 }}>
+            Continuar
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+
+  if (step === 3) return (
+    <div style={{ padding:'40px 32px', background: T.piedra97, minHeight:'100vh', display:'flex', alignItems:'center', justifyContent:'center', flexDirection:'column', gap:16 }}>
+      <div style={{ width:72, height:72, background:'#d2fad2', borderRadius:'50%', display:'flex', alignItems:'center', justifyContent:'center', fontSize:32 }}>✓</div>
+      <h2 style={{ fontFamily:'Nunito,sans-serif', fontSize:24, fontWeight:800, color:T.bosque }}>Solicitud enviada</h2>
+      <p style={{ fontSize:15, color:T.global40, textAlign:'center', maxWidth:380 }}>Recibirás un correo de confirmación con el folio de tu trámite en los próximos minutos.</p>
+      <div style={{ background:'#f1f1f0', borderRadius:12, padding:'12px 24px', fontFamily:'Nunito,sans-serif', fontWeight:700, fontSize:20, color:T.bosque, letterSpacing:'.08em' }}>
+        MOR-2026-0{Math.floor(Math.random()*9000+1000)}
+      </div>
+      <button onClick={() => { setSel(null); setStep(1); }} style={{ marginTop:12, background:T.mora, color:'#fff', fontWeight:700, fontSize:14, padding:'10px 24px', borderRadius:999, fontFamily:'Source Sans 3,sans-serif' }}>
+        Ir al inicio de trámites
+      </button>
+    </div>
+  );
+
+  return (
+    <div style={{ padding:'32px 32px', background: T.piedra97, minHeight:'100vh' }}>
+      <div style={{ marginBottom:28 }}>
+        <div style={{ fontSize:11, fontWeight:700, color:T.mora, textTransform:'uppercase', letterSpacing:'.06em', marginBottom:6 }}>Servicios en línea</div>
+        <h1 style={{ fontFamily:'Nunito,sans-serif', fontSize:32, fontWeight:800, color:T.bosque, marginBottom:4 }}>Trámites y Servicios</h1>
+        <p style={{ fontSize:15, color:T.global40 }}>Realiza tus gestiones gubernamentales sin salir de casa</p>
+      </div>
+      <div style={{ display:'grid', gridTemplateColumns:'repeat(3,1fr)', gap:16 }}>
+        {tramites.map(t => (
+          <div
+            key={t.id}
+            onClick={() => { setSel(t); setStep(2); }}
+            style={{
+              background:'#fff', borderRadius:16, padding:'22px 20px', cursor:'pointer',
+              border:`1px solid ${T.piedra90}`,
+              boxShadow:'0 1px 4px rgba(46,59,43,.07)',
+              transition:'all .15s',
+            }}
+            onMouseOver={e => { e.currentTarget.style.boxShadow='0 4px 16px rgba(46,59,43,.12)'; e.currentTarget.style.borderColor=T.piedra80; }}
+            onMouseOut={e => { e.currentTarget.style.boxShadow='0 1px 4px rgba(46,59,43,.07)'; e.currentTarget.style.borderColor=T.piedra90; }}
+          >
+            <div style={{ width:48, height:48, background:T.moraLow, borderRadius:12, display:'flex', alignItems:'center', justifyContent:'center', fontSize:22, marginBottom:14 }}>{t.icon}</div>
+            <div style={{ fontSize:11, fontWeight:700, color:T.verde, textTransform:'uppercase', letterSpacing:'.05em', marginBottom:4 }}>{t.cat}</div>
+            <div style={{ fontFamily:'Nunito,sans-serif', fontWeight:700, fontSize:16, color:T.bosque, marginBottom:4 }}>{t.title}</div>
+            <div style={{ fontSize:13, color:T.global40 }}>{t.desc}</div>
+            <div style={{ marginTop:14, fontSize:13, fontWeight:700, color:T.mora }}>Iniciar →</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function GobiernoPage() {
+  const secretarias = [
+    { name:'Secretaría de Educación Pública', short:'SEP', color: T.verde },
+    { name:'Secretaría de Salud', short:'SSM', color: '#1c7d29' },
+    { name:'Secretaría de Finanzas', short:'SF', color: T.arena },
+    { name:'Secretaría de Seguridad Pública', short:'SSP', color: T.bosque },
+    { name:'Secretaría de Medio Ambiente', short:'SMA', color: '#3d4a39' },
+    { name:'Secretaría de Economía', short:'SE', color: T.mora },
+  ];
+  return (
+    <div style={{ padding:'32px 32px', background: T.piedra97, minHeight:'100vh' }}>
+      <div style={{ marginBottom:28 }}>
+        <div style={{ fontSize:11, fontWeight:700, color:T.mora, textTransform:'uppercase', letterSpacing:'.06em', marginBottom:6 }}>Estructura de gobierno</div>
+        <h1 style={{ fontFamily:'Nunito,sans-serif', fontSize:32, fontWeight:800, color:T.bosque, marginBottom:4 }}>Gobierno del Estado</h1>
+        <p style={{ fontSize:15, color:T.global40 }}>Conoce las dependencias y entidades del gobierno de Morelos</p>
+      </div>
+
+      {/* Governor card */}
+      <div style={{
+        background: `linear-gradient(135deg, ${T.bosque}, #434a30)`,
+        borderRadius:20, padding:'28px 28px', marginBottom:24, color:'#fff',
+        display:'flex', alignItems:'center', gap:20,
+      }}>
+        <div style={{ width:72, height:72, borderRadius:'50%', background:'rgba(255,255,255,.15)', display:'flex', alignItems:'center', justifyContent:'center', fontSize:32 }}>👤</div>
+        <div>
+          <div style={{ fontSize:11, fontWeight:700, textTransform:'uppercase', letterSpacing:'.06em', color:'rgba(255,255,255,.65)', marginBottom:4 }}>Titular del Ejecutivo</div>
+          <div style={{ fontFamily:'Nunito,sans-serif', fontSize:24, fontWeight:800 }}>Gobernador del Estado de Morelos</div>
+          <div style={{ fontSize:14, color:'rgba(255,255,255,.72)', marginTop:4 }}>Período de gobierno 2024 – 2030</div>
+        </div>
+      </div>
+
+      <div style={{ display:'grid', gridTemplateColumns:'repeat(3,1fr)', gap:14 }}>
+        {secretarias.map(s => (
+          <div key={s.short} style={{
+            background:'#fff', borderRadius:16, padding:'18px 16px',
+            border:`1px solid ${T.piedra90}`, cursor:'pointer',
+            transition:'box-shadow .15s',
+          }}
+          onMouseOver={e => e.currentTarget.style.boxShadow='0 4px 14px rgba(46,59,43,.12)'}
+          onMouseOut={e => e.currentTarget.style.boxShadow='none'}
+          >
+            <div style={{ width:40, height:40, background: s.color, borderRadius:10, display:'flex', alignItems:'center', justifyContent:'center', fontFamily:'Nunito,sans-serif', fontWeight:800, fontSize:13, color:'#fff', marginBottom:10 }}>{s.short}</div>
+            <div style={{ fontFamily:'Nunito,sans-serif', fontWeight:700, fontSize:14, color:T.bosque, lineHeight:1.3 }}>{s.name}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function ContactoPage() {
+  const [sent, setSent] = useState(false);
+  if (sent) return (
+    <div style={{ padding:'80px 32px', background: T.piedra97, minHeight:'100vh', display:'flex', flexDirection:'column', alignItems:'center', gap:14 }}>
+      <div style={{ width:64, height:64, background:'#d2fad2', borderRadius:'50%', display:'flex', alignItems:'center', justifyContent:'center', fontSize:28 }}>✓</div>
+      <h2 style={{ fontFamily:'Nunito,sans-serif', fontSize:24, fontWeight:800, color:T.bosque }}>Mensaje enviado</h2>
+      <p style={{ fontSize:14, color:T.global40, textAlign:'center', maxWidth:360 }}>Te responderemos en un plazo de 5 días hábiles al correo que proporcionaste.</p>
+      <button onClick={() => setSent(false)} style={{ marginTop:8, background:T.mora, color:'#fff', fontWeight:700, fontSize:14, padding:'10px 24px', borderRadius:999, fontFamily:'Source Sans 3,sans-serif' }}>Enviar otro mensaje</button>
+    </div>
+  );
+  return (
+    <div style={{ padding:'32px 32px', background: T.piedra97, minHeight:'100vh' }}>
+      <div style={{ marginBottom:28 }}>
+        <div style={{ fontSize:11, fontWeight:700, color:T.mora, textTransform:'uppercase', letterSpacing:'.06em', marginBottom:6 }}>Atención ciudadana</div>
+        <h1 style={{ fontFamily:'Nunito,sans-serif', fontSize:32, fontWeight:800, color:T.bosque, marginBottom:4 }}>Contacto</h1>
+      </div>
+      <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:24 }}>
+        <div style={{ background:'#fff', borderRadius:20, padding:28, boxShadow:'0 2px 10px rgba(46,59,43,.08)' }}>
+          <h3 style={{ fontFamily:'Nunito,sans-serif', fontWeight:700, fontSize:18, color:T.bosque, marginBottom:20 }}>Envía un mensaje</h3>
+          <div style={{ display:'flex', flexDirection:'column', gap:14 }}>
+            {[['Nombre completo','text','Juan Pérez García'],['Correo electrónico','email','tu@correo.com'],['Asunto','text','Consulta sobre trámite']].map(([l,t,p]) => (
+              <div key={l}>
+                <label style={{ display:'block', fontSize:13, fontWeight:600, color:T.bosque, marginBottom:4 }}>{l}</label>
+                <input type={t} placeholder={p} style={{ width:'100%', padding:'10px 12px', borderRadius:10, border:`1.5px solid ${T.piedra80}`, fontSize:14, fontFamily:'Source Sans 3,sans-serif', outline:'none' }}/>
+              </div>
+            ))}
+            <div>
+              <label style={{ display:'block', fontSize:13, fontWeight:600, color:T.bosque, marginBottom:4 }}>Mensaje</label>
+              <textarea rows={4} placeholder="Escribe tu mensaje aquí..." style={{ width:'100%', padding:'10px 12px', borderRadius:10, border:`1.5px solid ${T.piedra80}`, fontSize:14, fontFamily:'Source Sans 3,sans-serif', outline:'none', resize:'vertical' }}/>
+            </div>
+            <button onClick={() => setSent(true)} style={{ background:T.mora, color:'#fff', fontWeight:700, fontSize:15, padding:'11px', borderRadius:999, fontFamily:'Source Sans 3,sans-serif', marginTop:4 }}>Enviar mensaje</button>
+          </div>
+        </div>
+        <div style={{ display:'flex', flexDirection:'column', gap:14 }}>
+          {[
+            { icon:'📍', label:'Dirección', val:'Palacio de Gobierno, Cuernavaca, Morelos' },
+            { icon:'📞', label:'Teléfono', val:'777 329 9100' },
+            { icon:'✉️', label:'Correo', val:'contacto@morelos.gob.mx' },
+            { icon:'🕐', label:'Horario de atención', val:'Lunes a viernes, 9:00 – 17:00 h' },
+          ].map(c => (
+            <div key={c.label} style={{ background:'#fff', borderRadius:14, padding:'16px 18px', display:'flex', gap:14, alignItems:'flex-start', border:`1px solid ${T.piedra90}` }}>
+              <div style={{ fontSize:22 }}>{c.icon}</div>
+              <div>
+                <div style={{ fontSize:11, fontWeight:700, color:T.mora, textTransform:'uppercase', letterSpacing:'.05em', marginBottom:3 }}>{c.label}</div>
+                <div style={{ fontSize:14, color:T.bosque, fontWeight:600 }}>{c.val}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Footer({ onNav }) {
+  return (
+    <footer style={{ background: T.bosqueDark, color:'rgba(255,255,255,.65)', padding:'40px 32px 24px' }}>
+      <div style={{ display:'grid', gridTemplateColumns:'2fr 1fr 1fr 1fr', gap:32, marginBottom:32 }}>
+        <div>
+          <Logo dark/>
+          <p style={{ marginTop:14, fontSize:13, lineHeight:1.65, maxWidth:240 }}>
+            Portal oficial del Gobierno del Estado de Morelos, México.
+          </p>
+        </div>
+        {[
+          ['Servicios', ['Trámites en línea','Noticias','Programas sociales','Contacto']],
+          ['Gobierno', ['Gobernador','Secretarías','Legislativo','Judicial']],
+          ['Soporte', ['Preguntas frecuentes','Accesibilidad','Aviso de privacidad','Mapa del sitio']],
+        ].map(([title, items]) => (
+          <div key={title}>
+            <div style={{ fontSize:12, fontWeight:700, color:'#fff', textTransform:'uppercase', letterSpacing:'.06em', marginBottom:12 }}>{title}</div>
+            <ul style={{ listStyle:'none', display:'flex', flexDirection:'column', gap:8 }}>
+              {items.map(i => <li key={i} style={{ fontSize:13, cursor:'pointer' }}
+                onMouseOver={e => e.target.style.color='#fff'} onMouseOut={e => e.target.style.color='rgba(255,255,255,.65)'}
+              >{i}</li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <div style={{ borderTop:'1px solid rgba(255,255,255,.1)', paddingTop:18, display:'flex', justifyContent:'space-between', fontSize:12 }}>
+        <span>© 2026 Gobierno del Estado de Morelos. Todos los derechos reservados.</span>
+        <span>Versión 1.0 · Actualizado: 22 abr 2026</span>
+      </div>
+    </footer>
+  );
+}
+
+/* ── APP ─────────────────────────────── */
+
+function App() {
+  const [page, setPage] = useState(() => localStorage.getItem('morelos-portal-page') || 'Inicio');
+  const nav = p => { setPage(p); localStorage.setItem('morelos-portal-page', p); window.scrollTo({top:0}); };
+
+  const pages = { Inicio: HomePage, Noticias: NewsPage, Trámites: TramitesPage, Gobierno: GobiernoPage, Contacto: ContactoPage };
+  const Page = pages[page] || HomePage;
+
+  return (
+    <div style={{ minHeight:'100vh', display:'flex', flexDirection:'column' }}>
+      <TopNav onNav={nav} currentPage={page}/>
+      <main style={{ flex:1 }}>
+        <Page onNav={nav}/>
+      </main>
+      <Footer onNav={nav}/>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>
